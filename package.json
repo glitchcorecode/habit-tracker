@@ -1,0 +1,11 @@
+{
+  "name": "habit-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Веб-приложение для отслеживания привычек",
+  "scripts": {
+    "test": "node --test logic.test.js",
+    "check:syntax": "node --check logic.js && node --check script.js && node --check logic.test.js",
+    "check": "npm run check:syntax && npm test"
+  }
+}
