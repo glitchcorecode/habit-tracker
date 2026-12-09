@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -9,40 +10,67 @@
 <body>
     <header>
         <h1>HABITS & <br><span class="gradient-text">DAILY INTEL</span></h1>
-<p class="subtitle">Твой персональный трекер привычек и ежедневных задач.</p>
+        <p class="subtitle">Твой персональный трекер привычек и ежедневных задач.</p>
     </header>
 
-    <div class="grid-layout">
+    <main class="grid-layout">
         <section class="card">
             <div class="card-header">
                 <h2>СЕГОДНЯ</h2>
                 <span id="currentDate" class="date-badge">...</span>
             </div>
-            
+
             <div class="progress-container">
-                <div class="progress-bar" id="progressBar"></div>
+                <div
+                    class="progress-bar"
+                    id="progressBar"
+                    role="progressbar"
+                    aria-label="Прогресс выполнения привычек"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0">
+                </div>
             </div>
-            
-            <!-- НОВАЯ ФУНКЦИЯ: Поле поиска -->
-            <input type="text" id="searchInput" placeholder="Поиск по привычкам..." style="width: 100%; margin-bottom: 15px; background: #000; border: 1px solid var(--border); padding: 12px 16px; border-radius: 8px; color: white; outline: none;">
+
+            <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Поиск по привычкам..."
+                aria-label="Поиск по привычкам">
 
             <form id="habitForm" class="input-group">
-                <input type="text" id="habitInput" placeholder="Новая привычка..." required autocomplete="off">
+                <input
+                    type="text"
+                    id="habitInput"
+                    placeholder="Новая привычка..."
+                    required
+                    maxlength="100"
+                    autocomplete="off"
+                    aria-label="Название новой привычки">
+
                 <button type="submit">ДОБАВИТЬ</button>
             </form>
 
+            <p id="appMessage" class="app-message"
+               role="status" aria-live="polite"></p>
+
             <ul id="habitList" class="habit-list"></ul>
+
+            <p id="habitEmptyState" class="empty-state"
+               role="status" aria-live="polite" hidden></p>
         </section>
 
         <section class="card">
             <div class="card-header">
                 <h2>ИСТОРИЯ</h2>
             </div>
-            <div id="historyList" class="history-list">
-            </div>
-        </section>
-    </div>
 
+            <div id="historyList" class="history-list"></div>
+        </section>
+    </main>
+
+    <script src="logic.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
