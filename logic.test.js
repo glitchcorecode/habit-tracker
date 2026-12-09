@@ -1,23 +1,57 @@
 const test = require('node:test');
-const assert = require('node:assert');
-const { filterHabits } = require('./logic.js');
+const assert = require('node:assert/strict');
 
-const mockHabits = [{ name: 'Спорт' }, { name: 'Чтение' }];
+const {
+    filterHabits,
+    getLocalDateKey
+} = require('./logic.js');
 
-test('Основной случай: обычный поиск', () => {
+const mockHabits = [
+    { name: 'Спорт' },
+    { name: 'Чтение' },
+    { name: 'Программирование' }
+];
+
+test('Обычный поиск привычки', () => {
     const result = filterHabits(mockHabits, 'спорт');
-    assert.strictEqual(result.length, 1);
-    assert.strictEqual(result[0].name, 'Спорт');
+
+    assert.equal(result.length, 1);
+    assert.equal(result[0].name, 'Спорт');
 });
 
-test('Граничный случай: пустой запрос', () => {
+test('Поиск не зависит от регистра', () => {
+    const result = filterHabits(mockHabits, 'СПОРТ');
+
+    assert.equal(result.length, 1);
+});
+
+test('Пустой запрос возвращает все привычки', () => {
     const result = filterHabits(mockHabits, '');
-    assert.strictEqual(result.length, 2); // Должен вернуть все привычки
+
+    assert.equal(result.length, 3);
 });
 
-test('Ошибочный случай: запрос с пробелами по краям', () => {
-    // Из-за дефекта в logic.js этот тест упадет
+test('Запрос из пробелов возвращает все привычки', () => {
+    const result = filterHabits(mockHabits, '   ');
+
+    assert.equal(result.length, 3);
+});
+
+test('Пробелы по краям запроса игнорируются', () => {
     const result = filterHabits(mockHabits, ' спорт ');
-    assert.strictEqual(result.length, 1); 
-    assert.strictEqual(result[0].name, 'Спорт');
+
+    assert.equal(result.length, 1);
+    assert.equal(result[0].name, 'Спорт');
+});
+
+test('Пустой список обрабатывается корректно', () => {
+    const result = filterHabits([], 'спорт');
+
+    assert.deepEqual(result, []);
+});
+
+test('Дата формируется по местному времени', () => {
+    const date = new Date(2026, 11, 9, 0, 30);
+
+    assert.equal(getLocalDateKey(date), '2026-12-09');
 });
