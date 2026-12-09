@@ -107,7 +107,7 @@ git clone https://github.com/glitchcorecode/habit-tracker.git
 cd habit-tracker
 ```
 
-Запуск приложения: открыть `index.html` в браузере. В Windows PowerShell: `start .\\index.html`.
+Запуск приложения: открыть `index.html` в браузере. В Windows PowerShell: `start .\index.html`.
 
 Проверка проекта при установленном Node.js:
 
