@@ -4,10 +4,6 @@
 
 **Репозиторий:** https://github.com/glitchcorecode/habit-tracker
 
-**Отчёт по учебным блокам и практикумам 1–8:** [PORTFOLIO.md](PORTFOLIO.md)
-
-**Опубликованный релиз:** [v1.0.0](https://github.com/glitchcorecode/habit-tracker/releases/tag/v1.0.0)
-
 ## Возможности
 
 - Добавление и удаление привычек.
