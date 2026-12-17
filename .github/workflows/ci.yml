@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   checks:
-    name: Syntax and tests
+    name: Clean clone, syntax and tests
     runs-on: ubuntu-latest
 
     steps:
@@ -26,10 +26,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
-      - name: Install dependencies
+      - name: Create a separate clean clone
+        run: |
+          git clone --no-local "$GITHUB_WORKSPACE" "$RUNNER_TEMP/habit-tracker-clean"
+          git -C "$RUNNER_TEMP/habit-tracker-clean" rev-parse HEAD
+
+      - name: Install dependencies in clean clone
+        working-directory: ${{ runner.temp }}/habit-tracker-clean
         run: npm ci
 
-      - name: Run project checks
+      - name: Run checks in clean clone
+        working-directory: ${{ runner.temp }}/habit-tracker-clean
         run: npm run check
