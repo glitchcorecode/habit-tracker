@@ -1,11 +1,15 @@
 function filterHabits(habits, query) {
+    const validHabits = Array.isArray(habits)
+        ? habits.filter(habit => habit && typeof habit.name === 'string')
+        : [];
+
     const cleanQuery = String(query ?? '').trim().toLowerCase();
 
     if (!cleanQuery) {
-        return habits;
+        return validHabits;
     }
 
-    return habits.filter(habit =>
+    return validHabits.filter(habit =>
         habit.name.toLowerCase().includes(cleanQuery)
     );
 }
