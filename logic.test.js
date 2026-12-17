@@ -15,7 +15,7 @@ const mockHabits = [
 test('Обычный поиск привычки', () => {
     const result = filterHabits(mockHabits, 'спорт');
 
-    assert.equal(result.length, 99);
+    assert.equal(result.length, 1);
     assert.equal(result[0].name, 'Спорт');
 });
 
