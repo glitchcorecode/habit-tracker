@@ -55,3 +55,18 @@ test('Дата формируется по местному времени', () 
 
     assert.equal(getLocalDateKey(date), '2026-12-09');
 });
+
+test('Некорректные записи пропускаются при фильтрации', () => {
+    const habits = [
+        { name: 'Спорт' },
+        null,
+        { name: 42 },
+        { title: 'Чтение' }
+    ];
+
+    assert.deepEqual(filterHabits(habits, ''), [{ name: 'Спорт' }]);
+});
+
+test('Некорректный список не вызывает ошибку', () => {
+    assert.deepEqual(filterHabits(null, 'спорт'), []);
+});
